@@ -1,0 +1,39 @@
+<section class="hero">
+  <div class="page hero-inner">
+    <span class="eyebrow">Your monthly tab</span>
+    <h1 class="total mono">
+      ${{ total() | number: '1.2-2' }}<span class="per">/ mo</span>
+    </h1>
+    <p class="sub">
+      {{ subscriptions().length }} active subscription{{
+        subscriptions().length === 1 ? '' : 's'
+      }}, tallied like a running receipt so nothing renews quietly.
+    </p>
+    <div class="cta-row">
+      <a routerLink="/add" class="btn">+ Add a subscription</a>
+      <a routerLink="/subscriptions" class="btn btn-outline">View all</a>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2>Renewing soon</h2>
+  <p class="section-note">Anything charging in the next 14 days.</p>
+
+  <div class="empty-state" *ngIf="upcoming().length === 0">
+    Nothing renews in the next two weeks. The tab is quiet for now.
+  </div>
+
+  <ul class="ticket-list" *ngIf="upcoming().length > 0">
+    <li class="ticket card" *ngFor="let item of upcoming()">
+      <div class="ticket-main">
+        <span class="ticket-name">{{ item.name }}</span>
+        <span class="tag">{{ item.category }}</span>
+      </div>
+      <div class="ticket-side">
+        <span class="ticket-date mono">{{ formatDate(item.renewalDate) }}</span>
+        <span class="ticket-cost mono">${{ item.cost | number: '1.2-2' }}</span>
+      </div>
+    </li>
+  </ul>
+</section>

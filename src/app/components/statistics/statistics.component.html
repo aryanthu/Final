@@ -1,0 +1,52 @@
+<section class="page">
+  <span class="eyebrow">The numbers</span>
+  <h1>Statistics</h1>
+  <p>How the tab breaks down, category by category.</p>
+
+  <div class="stat-grid">
+    <div class="card stat">
+      <span class="stat-label">Total monthly spend</span>
+      <span class="stat-value mono">${{ total() | number: '1.2-2' }}</span>
+    </div>
+    <div class="card stat">
+      <span class="stat-label">Active subscriptions</span>
+      <span class="stat-value mono">{{ count() }}</span>
+    </div>
+    <div class="card stat">
+      <span class="stat-label">Average per service</span>
+      <span class="stat-value mono">${{ average() | number: '1.2-2' }}</span>
+    </div>
+    <div class="card stat" *ngIf="mostExpensive() as top">
+      <span class="stat-label">Priciest service</span>
+      <span class="stat-value mono">{{ top.name }}</span>
+      <span class="stat-sub mono">${{ top.cost | number: '1.2-2' }} / mo</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">By category</h2>
+  <div class="empty-state" *ngIf="breakdown().length === 0">
+    Add a subscription to see the category breakdown.
+  </div>
+  <div class="bars" *ngIf="breakdown().length > 0">
+    <div class="bar-row" *ngFor="let b of breakdown()">
+      <span class="bar-label">{{ b.category }}</span>
+      <div class="bar-track">
+        <div class="bar-fill" [style.width.%]="barWidth(b.total)"></div>
+      </div>
+      <span class="bar-value mono">${{ b.total | number: '1.2-2' }}</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">Renewal calendar (next 14 days)</h2>
+  <div class="empty-state" *ngIf="upcoming().length === 0">
+    Nothing renews in the next two weeks.
+  </div>
+  <ul class="calendar" *ngIf="upcoming().length > 0">
+    <li class="calendar-row" *ngFor="let item of upcoming()">
+      <span class="mono day">{{ item.daysUntil === 0 ? 'Today' : 'in ' + item.daysUntil + 'd' }}</span>
+      <span class="calendar-name">{{ item.name }}</span>
+      <span class="mono date-label">{{ formatDate(item.renewalDate) }}</span>
+      <span class="mono cost">${{ item.cost | number: '1.2-2' }}</span>
+    </li>
+  </ul>
+</section>

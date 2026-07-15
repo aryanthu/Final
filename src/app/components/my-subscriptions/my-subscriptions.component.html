@@ -1,0 +1,59 @@
+<section class="page">
+  <span class="eyebrow">The ledger</span>
+  <h1>My Subscriptions</h1>
+  <p>Every service on the tab, in one place.</p>
+
+  <div class="toolbar">
+    <input
+      type="search"
+      class="search"
+      placeholder="Search by name or category…"
+      [ngModel]="query()"
+      (ngModelChange)="query.set($event)"
+      aria-label="Search subscriptions"
+    />
+    <a routerLink="/add" class="btn">+ Add</a>
+  </div>
+
+  <div class="empty-state" *ngIf="filtered().length === 0">
+    <ng-container *ngIf="query(); else noSubs">
+      No subscription matches "{{ query() }}".
+    </ng-container>
+    <ng-template #noSubs>
+      No subscriptions yet. Add your first one to start the tab.
+    </ng-template>
+  </div>
+
+  <div class="receipt" *ngIf="filtered().length > 0">
+    <div class="receipt-row receipt-head">
+      <span>Service</span>
+      <span>Category</span>
+      <span>Renews</span>
+      <span class="align-right">Monthly</span>
+      <span></span>
+    </div>
+
+    <div class="receipt-row" *ngFor="let s of filtered()">
+      <span class="name">{{ s.name }}</span>
+      <span><span class="tag">{{ s.category }}</span></span>
+      <span class="mono muted">{{ formatDate(s.renewalDate) }}</span>
+      <span class="mono align-right">{{ s.cost | number: '1.2-2' }}</span>
+      <button
+        class="remove"
+        (click)="remove(s.id)"
+        [attr.aria-label]="'Remove ' + s.name"
+        title="Remove subscription"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="receipt-row receipt-total">
+      <span>Total</span>
+      <span></span>
+      <span></span>
+      <span class="mono align-right">${{ total() | number: '1.2-2' }}</span>
+      <span></span>
+    </div>
+  </div>
+</section>

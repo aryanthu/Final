@@ -1,0 +1,16 @@
+<header class="bar">
+  <a routerLink="/" class="brand">
+    <span class="mark">$</span>
+    <span>Ledger</span>
+  </a>
+  <nav>
+    <a
+      *ngFor="let link of links"
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+    >
+      {{ link.label }}
+    </a>
+  </nav>
+</header>

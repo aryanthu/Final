@@ -1,0 +1,83 @@
+.hero {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.hero-inner {
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+}
+
+.total {
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.per {
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+  margin-left: 0.5rem;
+}
+
+.sub {
+  max-width: 46ch;
+  font-size: 1rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.section-note {
+  margin-top: -0.25rem;
+  font-size: 0.9rem;
+}
+
+.ticket-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--amber);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ticket-main {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ticket-name {
+  font-weight: 500;
+}
+
+.ticket-side {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ticket-date {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.ticket-cost {
+  font-weight: 600;
+}
