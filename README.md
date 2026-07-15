@@ -1,4 +1,4 @@
-# Ledger — Subscription Manager
+# Ledger - Subscription Manager
 
 A subscription tracking app built with Angular. Log recurring services like
 Netflix, Spotify, or Prime, see what renews soon, and keep a running tally
@@ -6,27 +6,17 @@ of monthly spending.
 
 ## Pages
 
-- **Home** — running monthly total and renewals due in the next 14 days
-- **My Subscriptions** — full list with search, and delete
-- **Add Subscription** — form to log a new service (name, cost, renewal date, category)
-- **Statistics** — total spend, average cost, category breakdown, renewal calendar
-- **About** — project overview
+  **Home** - running monthly total and renewals due in the next 14 days
+  **My Subscriptions** - full list with search, and delete
+  **Add Subscription** - form to log a new service (name, cost, renewal date, category)
+  **Statistics** - total spend, average cost, category breakdown, renewal calendar
+  **About** - project overview
 
 ## Tech
 
 Angular 18 (standalone components, signals, reactive forms), TypeScript,
-HTML, CSS. Data is stored in the browser's `localStorage`, so it persists
+HTML, CSS. Data is stored in the browser's localStorage, so it persists
 between sessions without a backend.
-
-## Getting started
-
-Requires [Node.js](https://nodejs.org) (LTS) and the Angular CLI.
-
-```bash
-npm install -g @angular/cli   # if you don't already have it
-npm install                   # install project dependencies
-npm start                     # runs `ng serve` at http://localhost:4200
-```
 
 ## Project structure
 
